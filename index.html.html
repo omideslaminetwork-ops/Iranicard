@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>پنل ایرانیکارت</title>
+<style>
+  :root{
+    --blue1:#0b4aa6;
+    --blue2:#083c86;
+    --bg:#f2f5fb;
+    --card:#ffffff;
+    --line:#e5e7eb;
+    --muted:#64748b;
+    --note-bg:#fde68a;
+    --note-border:#facc15;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,"Noto Naskh Arabic","Noto Sans Arabic","Vazirmatn",sans-serif;
+    color:#0f172a;
+  }
+  /* iPhone "full height" stage (approx iPhone 13/14/15 width) */
+  .stage{
+    width:min(390px, 100vw);
+    min-height:844px;
+    margin:0 auto;
+    padding: max(12px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom));
+    display:flex;
+    align-items:stretch;
+    justify-content:center;
+  }
+  .card{
+    width:100%;
+    border-radius:20px;
+    overflow:hidden;
+    background:var(--card);
+    box-shadow:0 12px 35px rgba(2,8,23,.14);
+    border:1px solid rgba(15,23,42,.06);
+  }
+  .header{
+    background:linear-gradient(135deg,var(--blue1),var(--blue2));
+    color:#fff;
+    padding:16px 16px 14px;
+    position:relative;
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    justify-content:center;
+  }
+  .logo{
+    width:42px;height:42px;border-radius:14px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .logo img{width:34px;height:34px;object-fit:contain;}
+  .brand{
+    font-weight:900;
+    font-size:20px;
+    letter-spacing:.2px;
+  }
+  .title{
+    text-align:center;
+    font-weight:900;
+    font-size:20px;
+    margin:10px 0 0;
+  }
+  .title .brace{color:#ffd54a; font-weight:900;}
+  .body{
+    padding:14px 14px 16px;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(250,204,21,.25);
+    border:1px solid rgba(250,204,21,.45);
+    border-radius:999px;
+    padding:7px 12px;
+    font-weight:800;
+    margin:8px 0 10px;
+  }
+  .desc{
+    color:#334155;
+    line-height:1.9;
+    margin:0 0 10px;
+    font-weight:600;
+  }
+  .panel{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:10px 10px 6px;
+  }
+  .row{
+    display:grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap:10px;
+    padding:10px 6px;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:none;}
+  .label{
+    color:#334155;
+    font-weight:900;
+  }
+  .value{
+    text-align:left;
+    font-weight:900;
+    color:#0f172a;
+  }
+  .value.rtl{text-align:right;}
+  .note{
+    margin-top:12px;
+    border:1px solid var(--note-border);
+    background:rgba(253,230,138,.40);
+    border-radius:16px;
+    padding:12px 12px 10px;
+  }
+  .note h3{
+    margin:0 0 6px;
+    font-size:16px;
+    font-weight:900;
+    color:#1f2937;
+  }
+  .note p{
+    margin:0;
+    line-height:2.0;
+    font-weight:800;
+    color:#3b2f05;
+  }
+  .meta{
+    margin-top:12px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .meta .row{grid-template-columns: 1fr 1fr;}
+  .footer-url{
+    margin-top:12px;
+    text-align:center;
+    font-weight:900;
+    color:#1d4ed8;
+    word-break:break-all;
+  }
+  a{color:inherit; text-decoration:none;}
+  /* Make it look "screenshot-like" */
+  .card{background:linear-gradient(#ffffff,#fbfdff);}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card">
+      <div class="header">
+        <div class="brand-row">
+          <div class="logo">
+            <img alt="لوگوی ایرانیکارت" src="data:image/jpeg;base64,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">
+          </div>
+          <div class="brand">ایرانیکارت</div>
+        </div>
+        <div class="title"><span class="brace">{</span> نقد کردن درآمدهای ارزی <span class="brace">}</span></div>
+      </div>
+
+      <div class="body">
+        <div class="chip">شرایط و توضیحات</div>
+        <p class="desc">
+          برای انجام فرایند نقد کردن درآمد ارزی به‌صورت سریع و بدون مشکل، لطفاً اطلاعات زیر را با دقت بررسی و تأیید فرمایید.
+        </p>
+
+        <div class="panel">
+          <div class="row">
+            <div class="label">کل دارایی:</div>
+            <div class="value">۳۰٬۲۱۳٫۶۷ دلار آمریکا</div>
+          </div>
+          <div class="row">
+            <div class="label">معادل ریالی:</div>
+            <div class="value">۴۷٬۳۴۴٬۸۲۰٬۸۹۰ ریال</div>
+          </div>
+          <div class="row">
+            <div class="label">گزینه پرداخت:</div>
+            <div class="value rtl">حساب اعتبار ارزی بانک ملت ایران</div>
+          </div>
+          <div class="row">
+            <div class="label">واسطه پرداخت:</div>
+            <div class="value rtl">بانک زراعت ترکیه</div>
+          </div>
+          <div class="row">
+            <div class="label">کارگزار:</div>
+            <div class="value rtl">ایرانیکارت</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <h3>توضیحات</h3>
+          <p>
+            به این حساب سود روزانه ارزی <b>۲٫۵٪</b> توسط <b>بانک زراعت ترکیه</b> تعلق گرفته و پس از <b>تسویه کامل</b>،
+            سود متعلقه محاسبه و پرداخت خواهد شد.<br/>
+            کارمزد به‌صورت پیش‌فرض کسر شده است.
+          </p>
+        </div>
+
+        <div class="meta">
+          <div class="row">
+            <div class="label">تاریخ امروز (میلادی):</div>
+            <div class="value">Tuesday, February 3, 2026</div>
+          </div>
+          <div class="row">
+            <div class="label">تاریخ امروز (شمسی):</div>
+            <div class="value rtl">۱۴ بهمن ۱۴۰۴</div>
+          </div>
+          <div class="row">
+            <div class="label">ساعت:</div>
+            <div class="value">۱۹:۳۴ (به وقت تهران)</div>
+          </div>
+          <div class="row">
+            <div class="label">تاریخ تسویه (میلادی):</div>
+            <div class="value">Saturday, February 7, 2026</div>
+          </div>
+          <div class="row">
+            <div class="label">تاریخ تسویه (شمسی):</div>
+            <div class="value rtl">۱۸ بهمن ۱۴۰۴</div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:12px">
+          <h3>وضعیت تسویه</h3>
+          <p>
+            تا به حال <b>۲ میلیارد تومان</b> از سمت بانک زراعت ترکیه تسویه شده است.<br/>
+            تسویه در یک مرحله در <b>شنبه ۱۸ بهمن ۱۴۰۴</b> به حساب آقای <b>امید یگانه خراسانی</b> انجام می‌شود.<br/>
+            کد ملی: <b>0931600731</b><br/>
+            شماره تماس: <b>+989155011889</b><br/>
+            حساب مقصد: <b>بانک ملت</b><br/>
+            IBAN: <b>IR 43-0120-0000-0000-1482-1021-89</b>
+          </p>
+        </div>
+
+        <div class="footer-url">
+          <a href="https://panel.iranicard.ir/dashboard">https://panel.iranicard.ir/dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
